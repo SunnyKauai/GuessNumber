@@ -112,12 +112,12 @@ namespace GuessNumber
         //检查退出进程中用户输入
         bool CheckInputExit(string? input, out bool exit)
         {
-            if (input == "y")
+            if (input == "y" || input == "Y")
             {
                 exit = false;
                 return true;
             }
-            else if (input == "n")
+            else if (input == "n" || input == "N")
             {
                 exit = true;
                 return true;
