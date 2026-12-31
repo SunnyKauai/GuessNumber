@@ -18,6 +18,10 @@ namespace GuessNumber
         //初始化
         public void Initialize()
         {
+            min = 1;
+            max = 100; 
+            score = 0;
+            isWin = false;
             target = random.Next(min, max);
         }
         //游戏进程
@@ -35,7 +39,7 @@ namespace GuessNumber
             string? input;
             bool success;
 
-            Console.WriteLine("接下来游戏开始，请输入1~100之间的整数：");
+            Console.WriteLine("接下来游戏开始，请输入{0}~{1}之间的整数：", min, max);
 
             while (!isWin)
             {
