@@ -7,6 +7,7 @@ namespace GuessNumber
         //程序主方法
         static void Main()
         {
+            Logger.Info("程序开始");
             GN program = new();
             //游戏主循环
             while (program.InGame)
