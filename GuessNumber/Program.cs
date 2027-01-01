@@ -15,6 +15,7 @@ namespace GuessNumber
                 program.Initialize();
                 program.GameProcess();
             }
+            Logger.Close();
         }
     }
 }

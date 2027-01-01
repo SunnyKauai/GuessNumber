@@ -28,7 +28,7 @@ namespace GuessNumber
             max = 100; 
             score = 0;
             isWin = false;
-            target = random.Next(min, max);
+            target = random.Next(min, max + 1);
             Logger.Info($"目标被设置为{target}");
         }
         //游戏进程
@@ -67,7 +67,7 @@ namespace GuessNumber
             }
         }
         //检查游戏进程中用户输入是否合法
-        bool CheckInput(string? input, out int output)
+        private bool CheckInput(string? input, out int output)
         {
 
             bool success = int.TryParse(input, out output);
@@ -83,7 +83,7 @@ namespace GuessNumber
             }
         }
         //检查游戏进程中用户输入是否猜对
-        bool CompareNumber(int input)
+        private bool CompareNumber(int input)
         {
             if (input < target)
             {
@@ -108,7 +108,7 @@ namespace GuessNumber
             }
         }
         //退出进程
-        void GameQuit()
+        private void GameQuit()
         {
             Logger.Info("进入退出进程");
             string? input;
@@ -124,7 +124,7 @@ namespace GuessNumber
             if (quit) { InGame = false; }
         }
         //检查退出进程中用户输入
-        bool CheckInputQuit(string? input, out bool exit)
+        private bool CheckInputQuit(string? input, out bool exit)
         {
             if (input == "y" || input == "Y")
             {
